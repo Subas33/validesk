@@ -1,0 +1,25 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/validesk;MODE=PostgreSQL;DATABASE_TO_UPPER=false}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 100MB
+
+validesk:
+  jwt-secret: ${VALIDESK_JWT_SECRET:change-this-secret-to-at-least-32-characters}
+  manager-signup-code: ${VALIDESK_MANAGER_SIGNUP_CODE:MANAGER-SETUP}
+  upload-dir: ${VALIDESK_UPLOAD_DIR:uploads}
